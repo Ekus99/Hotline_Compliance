@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Горячая линия ООО "Альфа"</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #e6e5e3;
+        color: #2a2c30;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        max-width: 600px;
+        width: 100%;
+        background-color: #ccd5eb;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #2a2c30;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    button {
+        background-color: #2a2c30;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #44474f;
+    }
+
+    .success-message {
+        display: none;
+        margin-top: 15px;
+        color: green;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .error-message {
+        display: none;
+        margin-top: 15px;
+        color: red;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Горячая Линия ООО "Альфа"</h1>
+    
+    <p>
+        Если вам стало известно о нарушении в компании, вы можете заполнить эту форму. 
+        Обращение рассмотрят коллеги из службы внутреннего контроля и комплаенс. 
+        Форма полностью анонимная, но мы просим использовать ее добросовестно и 
+        сообщать только о реальных нарушениях.
+    </p>
+
+    <form id="hotlineForm">
+        <label for="violationType">Тип нарушения</label>
+        <select id="violationType" required>
+            <option value="">Выберите вариант</option>
+            <option>Недопустимое общение</option>
+            <option>Конфликт интересов</option>
+            <option>Коррупция</option>
+            <option>Иное</option>
+        </select>
+
+        <label for="role">Ваша роль в компании</label>
+        <select id="role" required>
+            <option value="">Выберите вариант</option>
+            <option>Руководитель</option>
+            <option>Сотрудник</option>
+            <option>Клиент</option>
+        </select>
+
+        <label for="description">
+            Опишите нарушение. Расскажите все, что считаете нужным. 
+            Помните: чем подробнее ваше обращение, тем быстрее мы сможем 
+            разобраться в ситуации.
+        </label>
+        <textarea id="description" required></textarea>
+
+        <button type="submit">Отправить</button>
+
+        <div class="success-message" id="successMessage">
+            Обращение успешно отправлено.
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            Ошибка отправки. Попробуйте позже.
+        </div>
+    </form>
+</div>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+    emailjs.init("YOUR_PUBLIC_KEY"); // ← ВСТАВИТЬ PUBLIC KEY
+})();
+
+document.getElementById("hotlineForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const violationType = document.getElementById("violationType").value;
+    const role = document.getElementById("role").value;
+    const description = document.getElementById("description").value;
+
+    if (!violationType || !role || !description) {
+        alert("Пожалуйста, заполните все поля.");
+        return;
+    }
+
+    const templateParams = {
+        violation_type: violationType,
+        role: role,
+        description: description,
+        to_email: "cath-student2017@yandex.ru"
+    };
+
+    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", templateParams)
+        .then(function(response) {
+            document.getElementById("successMessage").style.display = "block";
+            document.getElementById("errorMessage").style.display = "none";
+            document.getElementById("hotlineForm").reset();
+        }, function(error) {
+            document.getElementById("errorMessage").style.display = "block";
+            document.getElementById("successMessage").style.display = "none";
+        });
+});
+</script>
+
+</body>
+</html>
