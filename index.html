@@ -18,7 +18,6 @@
     }
 
     .container {
-        background: white;
         padding: 40px;
         border-radius: 12px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.1);
@@ -51,6 +50,7 @@
         border: 1px solid #2a2c30;
         font-size: 14px;
         box-sizing: border-box;
+        background-color: #fff;
     }
 
     textarea {
@@ -71,7 +71,7 @@
     }
 
     button:hover {
-        background-color: #44474f;
+        opacity: 0.9;
     }
 
     .success-message {
@@ -106,8 +106,7 @@
     <form id="hotlineForm">
         <label for="violationType">Тип нарушения</label>
         <select id="violationType" required>
-            <option value="">Выберите вариант</option>
-            <option>Недопустимое общение</option>
+            <option value="">Недопустимое общение</option>
             <option>Конфликт интересов</option>
             <option>Коррупция</option>
             <option>Иное</option>
@@ -115,8 +114,7 @@
 
         <label for="role">Ваша роль в компании</label>
         <select id="role" required>
-            <option value="">Выберите вариант</option>
-            <option>Руководитель</option>
+            <option value="">Руководитель</option>
             <option>Сотрудник</option>
             <option>Клиент</option>
         </select>
@@ -131,23 +129,16 @@
         <button type="submit">Отправить</button>
 
         <div class="success-message" id="successMessage">
-            Обращение успешно отправлено.
+            Спасибо. Обращение принято к рассмотрению.
         </div>
 
         <div class="error-message" id="errorMessage">
-            Ошибка отправки. Попробуйте позже.
+            Пожалуйста, заполните все поля.
         </div>
     </form>
 </div>
 
-<!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
 <script>
-(function(){
-    emailjs.init("YOUR_PUBLIC_KEY"); // ← ВСТАВИТЬ PUBLIC KEY
-})();
-
 document.getElementById("hotlineForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -155,27 +146,19 @@ document.getElementById("hotlineForm").addEventListener("submit", function(event
     const role = document.getElementById("role").value;
     const description = document.getElementById("description").value;
 
-    if (!violationType || !role || !description) {
-        alert("Пожалуйста, заполните все поля.");
+    const successMessage = document.getElementById("successMessage");
+    const errorMessage = document.getElementById("errorMessage");
+
+    if (!violationType || !role || !description.trim()) {
+        errorMessage.style.display = "block";
+        successMessage.style.display = "none";
         return;
     }
 
-    const templateParams = {
-        violation_type: violationType,
-        role: role,
-        description: description,
-        to_email: "cath-student2017@yandex.ru"
-    };
+    errorMessage.style.display = "none";
+    successMessage.style.display = "block";
 
-    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", templateParams)
-        .then(function(response) {
-            document.getElementById("successMessage").style.display = "block";
-            document.getElementById("errorMessage").style.display = "none";
-            document.getElementById("hotlineForm").reset();
-        }, function(error) {
-            document.getElementById("errorMessage").style.display = "block";
-            document.getElementById("successMessage").style.display = "none";
-        });
+    document.getElementById("hotlineForm").reset();
 });
 </script>
 
